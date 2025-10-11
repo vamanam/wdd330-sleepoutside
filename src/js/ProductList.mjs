@@ -1,34 +1,28 @@
-// src/js/ProductList.mjs
+// src/js/product-listing.js
+import ProductData from './ProductData.js';
+import ProductList from './ProductList.js';
+import { loadHeaderFooter, getParam } from './utils.mjs';
 
-function productCardTemplate(product) {
-  return `
-    <li class="product-card">
-      <a href="product_pages/index.html?product=${product.Id}">
-        <img src="${product.Image}" alt="${product.Name}">
-        <h2 class="card__brand">${product.Brand.Name}</h2>
-        <h3 class="card__name">${product.NameWithoutBrand}</h3>
-        <p class="product-card__price">$${product.FinalPrice}</p>
-      </a>
-    </li>
-  `;
+// Load header and footer
+loadHeaderFooter();
+
+// Get the category name from the URL parameter
+const category = getParam('category');
+
+// Create a ProductData instance (no category in constructor anymore)
+const dataSource = new ProductData();
+
+// Select where to display the product list
+const listElement = document.querySelector('.product-list');
+
+// Create a ProductList instance and pass it the data
+const myList = new ProductList(category, dataSource, listElement);
+
+// Initialize to show the products
+myList.init();
+
+// Update page title to show which category is active
+const categoryTitle = document.querySelector('#category-title');
+if (categoryTitle && category) {
+  categoryTitle.textContent = `Top Products: ${category.charAt(0).toUpperCase() + category.slice(1)}`;
 }
-
-class ProductList {
-  constructor(category, dataSource, listElement) {
-    this.category = category;
-    this.dataSource = dataSource;
-    this.listElement = listElement;
-  }
-
-  async init() {
-    const products = await this.dataSource.getData();
-    this.renderList(products);
-  }
-
-  renderList(products) {
-    const html = products.map(productCardTemplate).join('');
-    this.listElement.innerHTML = html;
-  }
-}
-
-export default ProductList;

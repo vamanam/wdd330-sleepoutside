@@ -1,4 +1,8 @@
+import { createElement } from 'react';
 import { getLocalStorage } from './utils.mjs';
+import { loadHeaderFooter } from "../utils.mjs";
+
+loadHeaderFooter();
 
 function renderCartContents() {
   const cartItems = getLocalStorage('so-cart') || []; // fallback if empty
@@ -11,6 +15,10 @@ function renderCartContents() {
   document.querySelector('.product-list').innerHTML = htmlItems.join('');
 }
 
+cartItems.forEach(item=> {
+  createElement.insertAdjacentHTML('beforeend', productCardTemplate(item));
+  
+});
 function cartItemTemplate(item) {
   return `
     <li class="cart-card divider">
