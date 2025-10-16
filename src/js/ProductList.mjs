@@ -1,27 +1,53 @@
-import ProductData from './ProductData.mjs';
-import ProductList from './ProductList.mjs';
-import { loadHeaderFooter, getParam } from './utils.mjs';
+// src/js/product-listing.mjs
+import ProductData from "./ProductData.mjs";
+import { renderListWithTemplate, loadHeaderFooter } from "./utils.mjs";
 
-// Load header and footer
 loadHeaderFooter();
 
-// Get the category name from the URL parameter
-const category = getParam('category');
-
-// Create a ProductData instance (no category in constructor anymore)
 const dataSource = new ProductData();
+const productListElement = document.querySelector(".product-list");
+const categoryTitle = document.querySelector("#category-title");
 
-// Select where to display the product list
-const listElement = document.querySelector('.product-list');
+// Get category from the URL (e.g. ?category=tents)
+const params = new URLSearchParams(window.location.search);
+const category = params.get("category") || "all";
 
-// Create a ProductList instance and pass it the data
-const myList = new ProductList(category, dataSource, listElement);
+// Load and display products
+async function renderProducts() {
+  try {
+    let products;
+    if (category && category !== "all") {
+      categoryTitle.textContent = `Shop ${category}`;
+      products = await dataSource.getData(category);
+    } else {
+      categoryTitle.textContent = "Top Products";
+      products = await dataSource.getAllProducts();
+    }
 
-// Initialize to show the products
-myList.init();
+    if (!products || products.length === 0) {
+      productListElement.innerHTML = `<p>No products found for "${category}".</p>`;
+      return;
+    }
 
-// Update page title to show which category is active
-const categoryTitle = document.querySelector('#category-title');
-if (categoryTitle && category) {
-  categoryTitle.textContent = `Top Products: ${category.charAt(0).toUpperCase() + category.slice(1)}`;
+    renderListWithTemplate(productTemplate, productListElement, products);
+  } catch (error) {
+    console.error("Error loading products:", error);
+    productListElement.innerHTML = `<p>⚠️ Failed to load products. Please try again later.</p>`;
+  }
 }
+
+// HTML template for each product
+function productTemplate(product) {
+  const li = document.createElement("li");
+  li.classList.add("product-card");
+  li.innerHTML = `
+    <a href="./product_detail.html?product=${product.Id}">
+      <img src="${product.Image}" alt="${product.Name}" />
+      <h3>${product.Name}</h3>
+      <p class="price">$${Number(product.FinalPrice).toFixed(2)}</p>
+    </a>
+  `;
+  return li;
+}
+
+renderProducts();

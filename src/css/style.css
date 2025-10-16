@@ -93,7 +93,7 @@ p {
   margin-top: -1.3em;
 }
 
-.logo--square > div {
+.logo--square>div {
   margin-top: -1.7em;
 }
 
@@ -274,4 +274,12 @@ footer {
 
 main {
   margin-top: 1rem;
+}
+
+.alert-message {
+  background-color: #f8d7da;
+  color: #842029;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
 }

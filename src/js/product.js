@@ -1,9 +1,9 @@
-import ProductData from './ProductData.mjs';
+import ExternalServices from './ProductData.mjs';
 import { loadHeaderFooter } from "../utils.mjs";
 
 loadHeaderFooter();
 
-const dataSource = new ProductData('tents');
+const dataSource = new ExternalServices('tents');
 
 function addProductToCart(product) {
   // Get current cart

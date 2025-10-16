@@ -5,11 +5,11 @@ import { loadHeaderFooter } from './utils.mjs';
 loadHeaderFooter();
 
 // Import product-related modules
-import ProductData from './ProductData.mjs';
+import ExternalServices from './ProductData.mjs';
 import ProductList from './ProductList.mjs';
 
 // Create a data source for "tents"
-const dataSource = new ProductData('tents');
+const dataSource = new ExternalServices('tents');
 
 // Select the product list container
 const productListElement = document.querySelector('.product-list');

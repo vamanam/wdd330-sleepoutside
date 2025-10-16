@@ -1,34 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Product Listings | Sleep Outside</title>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sleep Outside | Product Listing</title>
 
-    <!-- Styles -->
-    <link rel="stylesheet" href="../css/style.css" />
+  <!-- Styles -->
+  <link rel="stylesheet" href="./css/style.css" />
 
-    <!-- Script -->
-    <script type="module" src="/src/js/product-listing.js"></script>
+  <!-- JS Module -->
+  <script type="module" src="./js/product-listing.mjs"></script>
+</head>
 
-  </head>
-  <body>
-    <!-- Header will be dynamically loaded -->
-    <header id="main-header"></header>
+<body>
+  <!-- Header -->
+  <header id="main-header"></header>
 
-    <main>
-      <!-- Dynamic Category Title -->
-      <section class="divider">
-        <h1 id="category-title" style="padding: 1rem; text-align: center;">Top Products</h1>
-      </section>
+  <main>
+    <!-- Category Title -->
+    <section class="divider">
+      <h1 id="category-title" class="page-title">Top Products</h1>
+    </section>
 
-      <!-- Product List Section -->
-      <section class="products">
-        <ul class="product-list"></ul>
-      </section>
-    </main>
+    <!-- Product List -->
+    <section class="products">
+      <ul class="product-list"></ul>
+    </section>
+  </main>
 
-    <!-- Footer will be dynamically loaded -->
-    <footer id="main-footer"></footer>
-  </body>
+  <!-- Footer -->
+  <footer id="main-footer"></footer>
+
+  <!-- Main layout JS (optional if you’re using it globally) -->
+  <script type="module" src="./js/main.js"></script>
+</body>
 </html>

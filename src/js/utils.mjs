@@ -1,3 +1,14 @@
+
+async function convertToJson(res) {
+  const jsonResponse = await res.json(); // read the response body first
+  if (res.ok) {
+    return jsonResponse;
+  } else {
+    // pass a custom error object instead of a string
+    throw { name: 'servicesError', message: jsonResponse };
+  }
+}
+
 // wrapper for querySelector...returns matching element
 export function qs(selector, parent = document) {
   return parent.querySelector(selector);
@@ -63,3 +74,72 @@ export async function loadHeaderFooter() {
   renderWithTemplate(footerTemplate, footerElement);
 }
 
+
+export function alertMessage(message, scroll = true) {
+  const alert = document.createElement('div');
+  alert.classList.add('alert-message');
+  alert.innerHTML = `<p>${message}</p>`;
+  
+  const main = document.querySelector('main');
+  main.prepend(alert);
+
+  if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  setTimeout(() => alert.remove(), 5000);
+}
+
+
+// utils.mjs
+// Utility functions for Sleep Outside project
+
+// Display an alert message on the page
+export function alertMessage(message, scroll = true) {
+  // Create a new div for the alert if it doesn't exist
+  let alert = document.querySelector('.alert');
+  if (!alert) {
+    alert = document.createElement('div');
+    alert.classList.add('alert');
+    alert.style.position = 'fixed';
+    alert.style.top = '20px';
+    alert.style.left = '50%';
+    alert.style.transform = 'translateX(-50%)';
+    alert.style.backgroundColor = '#f44336'; // red
+    alert.style.color = 'white';
+    alert.style.padding = '10px 20px';
+    alert.style.borderRadius = '5px';
+    alert.style.zIndex = '1000';
+    document.body.appendChild(alert);
+  }
+
+  // Set the message and show it
+  alert.textContent = message;
+  alert.style.display = 'block';
+
+  // Optionally scroll to top
+  if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Hide the message after 3 seconds
+  setTimeout(() => {
+    alert.style.display = 'none';
+  }, 3000);
+}
+
+// Utility to get an element by selector
+export function qs(selector) {
+  return document.querySelector(selector);
+}
+
+// Utility to get multiple elements
+export function qsa(selector) {
+  return document.querySelectorAll(selector);
+}
+
+// Utility to get value from localStorage
+export function getLocalStorage(key) {
+  return JSON.parse(localStorage.getItem(key));
+}
+
+// Utility to set value in localStorage
+export function setLocalStorage(key, data) {
+  localStorage.setItem(key, JSON.stringify(data));
+}
