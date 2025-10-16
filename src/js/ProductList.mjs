@@ -1,6 +1,5 @@
-// src/js/product-listing.js
-import ProductData from './ProductData.js';
-import ProductList from './ProductList.js';
+import ProductData from './ProductData.mjs';
+import ProductList from './ProductList.mjs';
 import { loadHeaderFooter, getParam } from './utils.mjs';
 
 // Load header and footer
